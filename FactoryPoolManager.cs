@@ -34,8 +34,13 @@ public partial class FactoryPoolManager : Node {
 	}
 		
 	public void ContributeObject<T>(T node) where T : Node, IPoolable {
+		FactoryPool pool = Pools[node.GetType()];
+
+		if(!pool.IsActive(node))
+			return;
+		
 		node.OnDespawn();
-		Pools[node.GetType()].ContributeObject(node);
+		pool.ContributeObject(node);
 	}
 
 	public void FreeObject<T>(T node) where T : Node, IPoolable {
@@ -47,11 +52,31 @@ public partial class FactoryPoolManager : Node {
 		Pools[typeof(T)].Dispose();
 		Pools[typeof(T)] = new(Config, this);
 	}
+
+	public void ContributeAll() {
+		foreach(FactoryPool pool in Pools.Values)
+			contributeAll(pool);
+	}
+
+	public void ContributeAll<T>() where T : Node, IPoolable
+		=> contributeAll(Pools[typeof(T)]);
 	
 	public override void _ExitTree() {
 		Instance = null;
 		
 		foreach(FactoryPoolConfig config in Configs)
 		    Pools[config.ObjectType].Dispose();
+	}
+
+	void contributeAll(FactoryPool pool) {
+		foreach(Node node in pool.GetActive()) {
+			if(!IsInstanceValid(node)) {
+				pool.FreeObject(node);
+				continue;
+			}
+			
+			(node as IPoolable)?.OnDespawn();
+			pool.ContributeObject(node);
+		}
 	}
 }

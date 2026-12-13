@@ -33,6 +33,12 @@ public class FactoryPool : IDisposable {
 		OnExpand.Invoke(amount);
     }
 	
+    public bool IsActive(Node node) 
+	    => potentialOrphans.Contains(node);
+
+    public Node[] GetActive()
+	    => [..potentialOrphans];
+    
 	public Node ExtractObject() {
 		if(Pool.Count < Config.MinPoolToExpand)
 		    ExpandPool(Config.PerExpandBatch);
@@ -62,9 +68,8 @@ public class FactoryPool : IDisposable {
 	}
 
     public void ContributeObject(Node node) {
-	    Node cnode = ToggleNode(node, false);
-		potentialOrphans.Remove(cnode);
-		Pool.Push(cnode);
+	    if(potentialOrphans.Remove(node))
+			Pool.Push(ToggleNode(node, false));
 	}
 
 	public void FreeObject(Node node) {
