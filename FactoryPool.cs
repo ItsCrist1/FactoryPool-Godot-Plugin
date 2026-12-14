@@ -94,6 +94,10 @@ public class FactoryPool : IDisposable {
 
         GC.SuppressFinalize(this);
     }
+    
+    public void RemovePotentialOrphan(Node node) {
+	    potentialOrphans.Remove(node);
+    }
 	
 	Node ToggleNode(Node node, bool b) {
 		node.ProcessMode = b ? Node.ProcessModeEnum.Inherit 

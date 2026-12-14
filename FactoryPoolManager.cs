@@ -71,7 +71,7 @@ public partial class FactoryPoolManager : Node {
 	void contributeAll(FactoryPool pool) {
 		foreach(Node node in pool.GetActive()) {
 			if(!IsInstanceValid(node)) {
-				pool.FreeObject(node);
+				pool.RemovePotentialOrphan(node);
 				continue;
 			}
 			
