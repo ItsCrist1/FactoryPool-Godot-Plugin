@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d1n1rile5tn4f"]
 
 [ext_resource type="Script" uid="uid://btgfvwiwjj0aw" path="res://addons/FactoryPool-Godot-Plugin/FactoryPoolManager.cs" id="1_ycvdq"]
-[ext_resource type="PackedScene" uid="uid://dvimwr6ychedo" path="res://scenes/anti_puss_projectile.tscn" id="2_5tyyq"]
+[ext_resource type="PackedScene" uid="uid://dvimwr6ychedo" path="res://scenes/shellbug/anti_puss_projectile.tscn" id="2_5tyyq"]
 [ext_resource type="Script" uid="uid://bm3xpdjo8ubyg" path="res://addons/FactoryPool-Godot-Plugin/FactoryPoolConfig.cs" id="3_qpbh6"]
-[ext_resource type="PackedScene" uid="uid://bxn0ohx3xuf0b" path="res://scenes/shell_bug_projectile.tscn" id="4_64da1"]
+[ext_resource type="PackedScene" uid="uid://bxn0ohx3xuf0b" path="res://scenes/shellbug/shell_bug_projectile.tscn" id="4_64da1"]
 [ext_resource type="PackedScene" uid="uid://dmd7gql8hry5t" path="res://scenes/physics_particle.tscn" id="5_61jx8"]
 
 [sub_resource type="Resource" id="Resource_8061x"]
