@@ -52,7 +52,7 @@ public class FactoryPool : IDisposable {
 	}
 	
 	public List<Node> ExtractObjects(int amount=1) {
-		if(Pool.Count < Math.Max(amount,Config.MinPoolToExpand))
+		if(Pool.Count < Mathf.Max(amount,Config.MinPoolToExpand))
 		    ExpandPool(amount - Pool.Count + Config.PerExpandBatch);
 		
 		List<Node> list = new(amount);
