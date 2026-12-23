@@ -19,7 +19,8 @@ metadata/_custom_type_script = "uid://bm3xpdjo8ubyg"
 [sub_resource type="Resource" id="Resource_k8k7g"]
 script = ExtResource("3_qpbh6")
 Object = ExtResource("5_61jx8")
-WarmupExpansionSize = 256
+WarmupExpansionSize = 2048
+PerExpandBatch = 64
 metadata/_custom_type_script = "uid://bm3xpdjo8ubyg"
 
 [node name="FactoryPoolManager" type="Node" unique_id=1253408396]
